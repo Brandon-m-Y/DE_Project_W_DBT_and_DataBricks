@@ -23,10 +23,12 @@ SELECT
     search_term,
     search_location,
     job_salary,
-        -- lower bound: the number before the en-dash, times its K or M suffix
+    -- lower bound: the number before the en-dash, times its K, M, or B suffix
     {{parse_salary('min')}} AS salary_min,
     -- upper bound: the same parse on the LAST segment, so a single value is its own range
     {{parse_salary('max')}} AS salary_max,
+    -- midpoint of the range; equals the value itself when only one is given
+    ({{parse_salary('min')}} + {{parse_salary('max')}}) / 2 AS salary_avg,
     -- pay period, read off the end of the text: 'a year', 'an hour'
     NULLIF(REGEXP_EXTRACT(job_salary, 'an? (year|hour|month|day|week)$', 1), '') AS salary_period,
     -- currency marker; a salaried row with no marker is stamped USD on purpose

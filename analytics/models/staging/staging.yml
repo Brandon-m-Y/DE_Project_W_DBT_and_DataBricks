@@ -26,9 +26,6 @@ models:
       - name: job_posted_at
         description: When the job was posted, as reported in the listing (often relative, e.g. "3 days ago").
 
-      - name: job_salary
-        description: Salary text from the posting, if any.
-
       - name: job_schedule_type
         description: Employment type, e.g. Full-time, Part-time, Contractor.
 
@@ -49,6 +46,36 @@ models:
 
       - name: search_location
         description: Location the scraper searched in.
+
+      - name: job_salary
+        description: >
+          Raw salary text from the posting, if any, e.g. "70K–120K a year" or
+          "£28K–£38K a year". Ranges are separated by an en dash. Parsed into
+          the salary_* columns below.
+
+      - name: salary_min
+        description: >
+          Lower bound of the salary, in salary_currency per salary_period, with
+          K/M/B suffixes expanded (70K becomes 70000). Equals salary_max when
+          the posting gives a single value. Null when job_salary is null.
+
+      - name: salary_max
+        description: >
+          Upper bound of the salary, parsed like salary_min from the last part
+          of the range. A few source values are implausible (e.g. billions a
+          year), so cap outliers before aggregating.
+
+      - name: salary_avg
+        description: Midpoint of salary_min and salary_max; the value itself when only one is given.
+
+      - name: salary_period
+        description: Pay period the salary is quoted in - year, month, week, day, or hour.
+
+      - name: salary_currency
+        description: >
+          Currency marker as written in the posting - a symbol (£, €, ₹, CA$)
+          or a code (ZAR, SGD) - not normalized to ISO codes. Salaries with no
+          marker are assumed to be USD.
 
   - name: stg_job_skills
     description: >
