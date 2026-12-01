@@ -66,7 +66,7 @@ models:
           year), so cap outliers before aggregating.
 
       - name: salary_avg
-        description: Midpoint of salary_min and salary_max; the value itself when only one is given.
+        description: Midpoint of salary_min and salary_max, rounded to 2 decimals; the value itself when only one is given.
 
       - name: salary_period
         description: Pay period the salary is quoted in - year, month, week, day, or hour.
