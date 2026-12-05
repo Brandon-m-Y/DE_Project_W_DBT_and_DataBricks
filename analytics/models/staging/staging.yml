@@ -28,6 +28,13 @@ models:
 
       - name: job_schedule_type
         description: Employment type, e.g. Full-time, Part-time, Contractor.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['Part-time', 'Full-time', 'Contractor', 'Internship']
+              config:
+                severity: warn
+
 
       - name: job_work_from_home
         description: Whether the posting is flagged as remote / work from home.
@@ -43,6 +50,10 @@ models:
 
       - name: search_term
         description: Search query the scraper used to find this posting.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['Data Engineer', 'Data Analyst', 'Data Scientist']
 
       - name: search_location
         description: Location the scraper searched in.
@@ -58,12 +69,17 @@ models:
           Lower bound of the salary, in salary_currency per salary_period, with
           K/M/B suffixes expanded (70K becomes 70000). Equals salary_max when
           the posting gives a single value. Null when job_salary is null.
+        data_tests:
+          - non_negative
 
       - name: salary_max
         description: >
           Upper bound of the salary, parsed like salary_min from the last part
           of the range. A few source values are implausible (e.g. billions a
           year), so cap outliers before aggregating.
+        
+        data_tests:
+          - non_negative
 
       - name: salary_avg
         description: Midpoint of salary_min and salary_max, rounded to 2 decimals; the value itself when only one is given.
