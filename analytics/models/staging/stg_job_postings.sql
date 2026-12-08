@@ -41,5 +41,5 @@ FROM source
 )
 
 SELECT *
-FROM cleaned;
+FROM cleaned
    
