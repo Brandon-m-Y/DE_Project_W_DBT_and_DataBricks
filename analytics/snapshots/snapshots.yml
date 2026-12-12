@@ -1,0 +1,17 @@
+snapshots:
+  - name: job_postings_snapshot
+    relation: ref('stg_job_postings_current')
+    description:  'A snapshot recording daily changes to our job postings'
+    config:
+      schema: snapshots
+      strategy: check
+      unique_key: job_id
+      check_cols:
+        - job_title
+        - company_name
+        - job_location
+        - source_platform
+        - job_schedule_type
+        - job_work_from_home
+        - job_salary
+      updated_at: search_time
