@@ -2,10 +2,6 @@
 
 WITH job_postings AS (
     SELECT * FROM {{ ref('stg_job_postings') }}
-    {% if is_incremental() %}
-    -- >= so a same-day re-scrape is picked up again; the merge on job_id dedupes
-    WHERE search_date >= (SELECT MAX(search_date) FROM {{ this }})
-    {% endif %}
 )
 
 SELECT
@@ -26,7 +22,7 @@ SELECT
    
 FROM job_postings
 
-{% if is_incremental %}
+{% if is_incremental() %}
 WHERE search_date > (SELECT MAX(search_date) FROM {{ this }})
 {% endif %}
 
