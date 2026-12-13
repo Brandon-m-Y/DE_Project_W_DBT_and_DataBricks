@@ -73,7 +73,6 @@ dbt compile --select in_demand_skills --vars '{job_title: Data Engineer}'
 ```
 .
 ├── analytics/                  # dbt project
-├── docs/                       # generated dbt docs site (GitHub Pages)
 │   ├── analyses/               # ad hoc analysis queries
 │   ├── macros/                 # parse_salary, generate_schema_name
 │   ├── models/
@@ -84,6 +83,7 @@ dbt compile --select in_demand_skills --vars '{job_title: Data Engineer}'
 │   ├── snapshots/              # job_postings_snapshot
 │   ├── tests/                  # singular tests; generic/ holds custom generic tests
 │   └── dbt_project.yml
+├── docs/                       # generated dbt docs site (GitHub Pages)
 ├── scripts/
 │   ├── load_raw.py             # Databricks notebook: extract and load
 │   └── backfill_job_postings_snapshot.sql
