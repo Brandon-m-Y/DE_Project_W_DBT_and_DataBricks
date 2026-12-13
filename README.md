@@ -2,6 +2,8 @@
 
 An analytics engineering project that turns a year of scraped data engineering job postings into a tested star schema on Databricks, built and documented with dbt. It answers questions like *which skills are most in demand for a given role* and *what do companies pay*, and it keeps a change history of every posting.
 
+**[Browse the dbt docs site](https://brandon-m-y.github.io/DE_Project_W_DBT_and_DataBricks/)**: every model, column, test and the lineage graph.
+
 > This is version two of this project. Version one is at [Brandon-m-Y/DE-Project-dbt-and-DataBricks-](https://github.com/Brandon-m-Y/DE-Project-dbt-and-DataBricks-).
 
 ## At a glance
@@ -71,6 +73,7 @@ dbt compile --select in_demand_skills --vars '{job_title: Data Engineer}'
 ```
 .
 ├── analytics/                  # dbt project
+├── docs/                       # generated dbt docs site (GitHub Pages)
 │   ├── analyses/               # ad hoc analysis queries
 │   ├── macros/                 # parse_salary, generate_schema_name
 │   ├── models/
